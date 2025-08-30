@@ -1,0 +1,30 @@
+# GIT & GITHUB NOTES 
+
+# 1. Initialize git repo
+# start git in your project folder
+git init
+
+# 2. Stage all changes
+# git add . means add all files to commit
+git add .
+
+# 3. Check current status
+# see which files changed, added or not
+git status
+
+# 4. Commit changes with message
+# save changes with a short description
+git commit -m "Initial commit"
+
+# 5. Push to remote repository
+# send code to github, main branch
+git push -u origin main
+
+# 6. Set remote repository (only first time)
+# connect local folder with github repo
+git remote add origin 
+
+
+# 7. View commit history
+# see all previous commits
+git log
