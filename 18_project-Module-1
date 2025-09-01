@@ -1,0 +1,126 @@
+# PROJECT TOPICS NOTES: Air Quality Prediction
+
+# Module: Data Preprocessing & EDA(My notes after refering)
+
+# 1. Download and preprocess air quality database
+# - first step: get the data file (CSV or online source)
+# - check for missing values, wrong values
+# - clean data: remove NaN or fill with average/median
+# - convert date/time columns to proper format if needed
+# - make data ready for analysis
+
+# 2. Conduct EDA (Exploratory Data Analysis)
+# - understand trends of pollutants
+#   like PM2.5, PM10, NO2, CO, O3
+# - check correlation between different pollutants
+# - visualize data: line plots, histograms, scatter plots
+# - see patterns, high pollution days, seasonal changes
+
+# 3. Resample data and prepare features for forecasting
+# - resample data to daily, weekly, or monthly average
+# - create features like moving average, lag values
+# - prepare X (input) and Y (target) for prediction models
+# - final dataset ready for training forecasting models
+
+
+
+Detailed study on given topics-1-September
+Module 1: Data Preprocessing & Exploratory Data Analysis (EDA)
+
+Project Title: Air Aware – Smart Air Quality Prediction System
+
+1. Downloading Air Quality Datasets
+
+To start the project, reliable and accurate datasets are required.
+We can collect air quality data from the following sources:
+
+CPCB (Central Pollution Control Board, India):
+CPCB provides raw air quality data from different monitoring stations across India. The dataset includes pollutants such as PM2.5, PM10, SO₂, NO₂, CO, and O₃, recorded at regular intervals.
+
+OpenAQ Platform (Global):
+OpenAQ is an open-source initiative that collects and shares air quality data from more than 100 countries. It provides both real-time and historical measurements through a free API.
+
+Kaggle Repositories (Optional):
+Platforms like Kaggle host already pre-cleaned datasets such as the Delhi Air Quality Dataset, which are helpful for practice and quick implementation.
+
+Why this step is important:
+Choosing the right dataset ensures that our analysis reflects real-world air pollution trends and makes the prediction system more reliable.
+
+2. Data Preprocessing
+
+Raw datasets usually contain errors, missing values, or inconsistent formats. Preprocessing makes the dataset ready for analysis and prediction.
+
+Handling Missing Values:
+Many monitoring stations fail to record data at certain times, leading to gaps. Missing values can be handled by filling them with averages, interpolating, or removing them if too frequent.
+
+Removing Duplicates:
+Sometimes multiple entries are recorded for the same timestamp, which needs to be removed to avoid bias in analysis.
+
+Converting Timestamps:
+Dates and times are often recorded as text. These are converted into a proper datetime format so that data can be analyzed on an hourly, daily, or monthly basis.
+
+Standardizing Units:
+Different datasets may record pollutants in different units. To ensure consistency, we convert all pollutant values into common units (e.g., µg/m³).
+
+Selecting Required Pollutants:
+Not all pollutants are needed for forecasting. For our project, we focus on PM2.5, PM10, NO₂, CO, O₃, SO₂, and the combined Air Quality Index (AQI).
+
+Why this step is important:
+Without preprocessing, the dataset will contain noise and errors, which can mislead predictions and analysis.
+
+3. Resampling the Data
+
+Air quality is usually recorded at minute or hourly intervals, which makes the dataset very large. To analyze and predict effectively, we resample it.
+
+Hourly Average:
+Resampling to an hourly level helps us study short-term variations, such as traffic-related pollution peaks in the morning and evening.
+
+Daily Average:
+Daily averages are useful to observe overall pollution trends and make the dataset less noisy.
+
+Monthly Average:
+By aggregating monthly values, we can identify seasonal pollution cycles, such as higher PM2.5 levels during winter due to low wind speed and temperature inversion.
+
+Why this step is important:
+Resampling smooths the data, reduces noise, and makes trends more visible. It also prepares the dataset for time-series forecasting models.
+
+4. Exploratory Data Analysis (EDA)
+
+EDA is the process of visually and statistically exploring the dataset to understand its structure and hidden patterns.
+
+Trend Analysis:
+By plotting PM2.5, PM10, and AQI levels over time, we can identify daily and seasonal pollution peaks. For example, pollution levels may spike during winter or festival seasons (e.g., Diwali fireworks).
+
+Correlation Analysis:
+Using correlation matrices and heatmaps, we can check how pollutants are related. For instance, PM2.5 and PM10 often rise together because they are both linked to dust and combustion sources.
+
+Seasonal & Temporal Patterns:
+Grouping data by month, season, or weekday/weekend can reveal patterns. Example: NO₂ may be higher on weekdays due to vehicle traffic, while PM2.5 might be worse in winter due to low wind dispersion.
+
+Why this step is important:
+EDA gives us insights and intuition about the data. It helps identify which pollutants have the strongest impact and what external factors (time, season) influence them.
+
+5. Feature Engineering (Preparing for Forecasting)
+
+Once we understand the dataset, we create new features that will improve the prediction model.
+
+Lag Features:
+Today’s pollution is often influenced by yesterday’s values. For example, we can create a feature like “PM2.5_lag1” which is yesterday’s PM2.5 level.
+
+Rolling Averages:
+A 7-day rolling average smooths out daily fluctuations and highlights the overall trend.
+
+Time-based Features:
+Adding columns like hour, day of week, month, or season allows the model to learn daily and seasonal cycles.
+
+ Expected Outcomes of Module 1
+
+At the end of this module, we will have:
+A clean dataset with pollutants properly structured.
+A resampled dataset (hourly/daily) suitable for time-series analysis.
+Visual insights from EDA:
+Line graphs of pollutant trends
+Correlation heatmaps
+Seasonal and temporal patterns
+A feature-engineered dataset ready for Module 2 (Forecasting).
+
